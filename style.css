@@ -290,6 +290,43 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 14p
 .warn { font-size: 16px; font-weight: 600; color: var(--ink); }
 .foot { margin-top: 16px; display: grid; gap: 8px; }
 
+/* Ссылки на страницы услуг */
+.serv-card { position: relative; }
+.ill-card h3 a, .serv-card h3 a { text-decoration: none; }
+.ill-card h3 a::after, .serv-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ill-card h3 a:focus-visible, .serv-card h3 a:focus-visible { outline: none; }
+.ill-card:has(a:focus-visible), .serv-card:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.more { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--green-text); }
+.more::after { content: "→"; transition: transform .3s var(--ease); }
+.ill-card:hover .more::after, .serv-card:hover .more::after { transform: translateX(4px); }
+.serv-card .more { grid-column: 2; }
+.foot-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.foot-links a:hover { color: var(--green-text); }
+
+/* Страница услуги */
+.crumbs ol { list-style: none; margin: 0; padding: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; font-size: 14px; color: var(--muted); }
+.crumbs li + li::before { content: "›"; margin-right: 8px; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--green-text); font-weight: 600; text-decoration: none; }
+.page-hero { position: relative; overflow: hidden; padding: 8px 0 48px; }
+.page-hero .wrap { z-index: 1; }
+.page-hero h1 { margin-top: 16px; font-size: 36px; max-width: 760px; }
+.page-hero .lead { max-width: 680px; }
+.page-hero .blob-1 { opacity: .7; }
+.txt { max-width: 760px; }
+.txt h2 + p, .txt h2 + ul { margin-top: 16px; }
+.txt p + p, .txt p + ul, .txt ul + p { margin-top: 16px; }
+.txt p, .txt li { color: var(--muted); }
+.txt b { color: var(--ink); }
+.txt + .txt { margin-top: 56px; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.checks li { position: relative; padding-left: 36px; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5A43' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3 3 7-7'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.checks a { color: var(--ink); font-weight: 600; }
+.sec-tight { padding-top: 0; }
+.serv-card.plain { grid-template-columns: 1fr; }
+.serv-card.plain .more { grid-column: auto; }
+
 /* Появление */
 .js .rv { opacity: 0; transform: translateY(40px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .js .rv.in { opacity: 1; transform: none; }
@@ -330,13 +367,14 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 14p
 
 @media (min-width: 768px) {
   .wrap { padding: 0 32px; }
-  .hero h1 { font-size: 48px; }
+  .hero h1, .page-hero h1 { font-size: 48px; }
   .sec h2, .final-box h2 { font-size: 36px; }
   .ill { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .ill-card { padding: 20px; }
   .serv { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .serv-card { grid-template-columns: 1fr; }
   .serv-ic { grid-row: auto; margin-bottom: 16px; }
+  .serv-card .more { grid-column: auto; }
   .route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .where { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
   .stat b { font-size: 48px; }
@@ -349,6 +387,8 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 14p
   .hero { padding: 40px 0 96px; }
   .hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; }
   .hero h1 { font-size: 60px; }
+  .page-hero h1 { font-size: 56px; }
+  .page-hero { padding-bottom: 64px; }
   .hero-pic { max-width: none; }
   .blob-1 { width: 720px; height: 720px; right: -200px; top: -120px; }
   .sec { padding: 96px 0; }
