@@ -1,0 +1,18 @@
+{
+  "id": "/vera-v-zhizn/",
+  "name": "Вера в жизнь: лечебно-массажный центр в Хасавюрте",
+  "short_name": "Вера в жизнь",
+  "description": "Лечебный массаж и мануальная терапия в Хасавюрте. Запись по телефону.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#F7FAF8",
+  "theme_color": "#0F5A43",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/ikonka.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
