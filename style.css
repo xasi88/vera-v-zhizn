@@ -239,6 +239,33 @@ figure { margin: 0; }
 .fact span { display: block; font-size: 16px; color: var(--muted); }
 .facts .btn-line { margin-top: auto; align-self: flex-start; white-space: normal; text-align: center; }
 
+/* Схема проезда */
+.scheme { margin-top: 40px; display: grid; gap: 24px; padding: 24px; border-radius: var(--r-xl); background: var(--mint-2); border: 1px solid var(--line); align-items: center; }
+.scheme h3 { font-size: 24px; }
+.scheme ol { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+.scheme li { counter-increment: s; position: relative; padding-left: 44px; font-size: 16px; line-height: 1.5; }
+.scheme li::before { content: counter(s); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green-d); color: #fff; font: 800 14px/1 var(--head); }
+.scheme-map { width: 100%; height: auto; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.sc-road { fill: var(--ink); opacity: .88; }
+.sc-side { stroke: var(--ink); stroke-width: 8; opacity: .88; }
+.sc-t { font: 700 14px var(--head); fill: var(--ink); }
+.sc-s { font-weight: 600; fill: var(--muted); }
+.sc-on { fill: var(--bg); font-size: 13px; letter-spacing: .02em; }
+.sc-box { fill: var(--mint); stroke: var(--green-d); stroke-width: 2; }
+.sc-market { fill: var(--mint); }
+.sc-house { fill: var(--line); }
+.sc-route { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 2.4s var(--ease) .3s; }
+.scheme.in .sc-route { stroke-dashoffset: 0; }
+.sc-car { fill: var(--red); stroke: #fff; stroke-width: 3; }
+.sc-pin rect { fill: var(--surface); stroke: var(--green); stroke-width: 2; }
+.sc-pin-t { font: 800 15px var(--head); fill: var(--ink); }
+.sc-pin-s { font: 600 13px var(--sans); fill: var(--green-text); }
+.mail { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-bottom: 1px solid var(--line-green); font: 600 16px/1.2 var(--sans); text-decoration: none; overflow-wrap: anywhere; }
+.mail .ic { transition: transform .3s var(--ease); }
+.mail:hover .ic { transform: translateX(6px); }
+@media (min-width: 900px) { .scheme { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); padding: 32px; gap: 40px; } }
+@media (prefers-reduced-motion: reduce) { .sc-route { stroke-dashoffset: 0 !important; } .sc-car { display: none; } }
+
 /* Вопросы */
 .faq { margin-top: 32px; display: grid; gap: 8px; }
 .faq details { border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); padding: 0 16px 0 24px; transition: border-color .25s var(--ease), background-color .25s var(--ease); }
